@@ -66,8 +66,20 @@ public class VehiculeService implements IVehiculeService {
         vehiculeRepository.save(vehicule);
     }
 
+    @Override
+    public List<Vehicule> recupererVehiculeByMarque(String marque) {
+        return vehiculeRepository.findVehiculeByMarque(marque);
+    }
 
+    @Override
+    public List<Vehicule> recupererVehiculeByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 
+    @Override
+    public List<Object[]> calculerVehiculeParAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 
 
 }

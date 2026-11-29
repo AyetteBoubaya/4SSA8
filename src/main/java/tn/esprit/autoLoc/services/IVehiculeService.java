@@ -11,5 +11,7 @@ public interface IVehiculeService {
     Vehicule modifierVehicule(Vehicule vehicule);
     void affectationEquipementAVehicule(Long idEquipement, Long idVehicule);
     void desaffectaterEquipementDeVehicule(Long idEquipement, Long idVehicule);
-
+    List<Vehicule> recupererVehiculeByMarque(String marque);
+    List<Vehicule> recupererVehiculeByAgence(Long idAgence);
+    List<Object[]> calculerVehiculeParAgence();
 }

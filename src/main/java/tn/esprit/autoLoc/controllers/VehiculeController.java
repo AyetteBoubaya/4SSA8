@@ -31,4 +31,20 @@ public class VehiculeController {
     public Vehicule modifierVehicule(@RequestBody Vehicule vehicule){
         return vehiculeService.modifierVehicule(vehicule);
     }
+
+    @GetMapping("/recupererByMarque/{marque}")
+    public List<Vehicule> recupererVehiculeByMarque(@PathVariable String marque){
+        return vehiculeService.recupererVehiculeByMarque(marque);
+    }
+
+    @GetMapping("/recupererByAgence/{idAgence}")
+    public List<Vehicule> recupererVehiculeByAgence(@PathVariable Long idAgence){
+        return vehiculeService.recupererVehiculeByAgence(idAgence);
+    }
+
+    @GetMapping("/nombreVehiculeParAgence")
+    public List<Object[]> calculerVehiculeParAgence(){
+        return vehiculeService.calculerVehiculeParAgence();
+    }
+
 }

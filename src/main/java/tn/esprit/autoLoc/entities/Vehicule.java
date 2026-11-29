@@ -20,6 +20,8 @@ public class Vehicule {
     private String modele;
     private CategorieVehicule categorie;
     private BigDecimal tarifJournalier;
+
+    @Enumerated(EnumType.STRING)
     private StatutVehicule statut;
 
     @ManyToOne

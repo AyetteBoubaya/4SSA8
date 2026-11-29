@@ -1,6 +1,7 @@
 package tn.esprit.autoLoc.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
@@ -24,6 +25,7 @@ public class Agence {
     private Set<Employe> employes;
 
     @OneToMany(cascade = CascadeType.ALL , mappedBy = "agence")
+    @JsonIgnore
     private Set<Vehicule> vehicules;
 
 }

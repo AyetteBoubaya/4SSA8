@@ -33,4 +33,13 @@ public class ReservationController {
         return reservationService.modifierReservation(reservation);
     }
 
+    @GetMapping("/recuprerReservationParClient")
+    public List<Reservation> recuprerReservationParClient(@PathVariable Long idCLient){
+        return reservationService.recuprerReservationParClient(idCLient);
+    }
+
+    @GetMapping("/nombreReservationParClient")
+    public List<Object[]> calculerReservationParClient(){
+        return reservationService.calculerReservationParClient();
+    }
 }

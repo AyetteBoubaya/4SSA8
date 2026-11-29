@@ -27,18 +27,22 @@ public class ReservationService implements  IReservationService{
 
     @Override
     public List<Reservation> recupererReservation() {
-        List<Reservation> reservations=reservationRepository.findAll();
-        return reservations;
+        return reservationRepository.findAll();
     }
 
     @Override
     public Reservation modifierReservation(Reservation reservation) {
+
         return reservationRepository.save(reservation);
     }
 
     @Override
     public void desaffecterContratDeReservation(Long idReservation) {
+        Reservation reservation = reservationRepository.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable"));
 
+        reservation.setContrat(null);
+        reservationRepository.save(reservation);
     }
 
     @Override
@@ -60,4 +64,16 @@ public class ReservationService implements  IReservationService{
         reservation.setContrat(null);
         reservationRepository.save(reservation);
     }
+
+    @Override
+    public List<Reservation> recuprerReservationParClient(Long idCLient) {
+        return reservationRepository.getReservationByClient(idCLient);
+    }
+
+    @Override
+    public List<Object[]> calculerReservationParClient() {
+        return reservationRepository.countReservationsByClient();
+    }
+
+
 }

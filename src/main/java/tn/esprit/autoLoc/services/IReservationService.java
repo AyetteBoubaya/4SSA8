@@ -12,4 +12,6 @@ public interface IReservationService {
     void desaffecterContratDeReservation(Long idReservation);
     void affecterContratAReservation(Long idcontrat, Long idReservation);
     void affecterClientAReservation(Long idClient, Long idReservation);
+    List<Reservation> recuprerReservationParClient(Long idCLient);
+    List<Object[]> calculerReservationParClient();
 }

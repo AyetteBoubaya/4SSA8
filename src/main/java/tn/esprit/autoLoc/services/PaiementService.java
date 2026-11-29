@@ -34,4 +34,9 @@ public class PaiementService implements IPaiemantService{
     public Paiement modifierPaiement(Paiement paiement) {
         return paimentRepository.save(paiement);
     }
+
+    @Override
+    public void affecterPaiementAContrat(Long idPaiement, Long idContrat) {
+
+    }
 }
